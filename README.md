@@ -29,3 +29,5 @@ Add the following to your Hyprland config file:
 ```ini
 plugin:custom-splashes:splash_file = "/path/to/your/splash_file.txt"
 ```
+
+The specified file should contain one splash text per line. The plugin will randomly select one of these lines to display as the splash text when Hyprland starts.
