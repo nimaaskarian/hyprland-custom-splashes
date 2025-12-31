@@ -86,6 +86,8 @@ APICALL EXPORT PLUGIN_DESCRIPTION_INFO PLUGIN_INIT(HANDLE handle) {
 
     std::cout << "[custom-splashes] Plugin initialized." << std::endl;
 
+    HyprlandAPI::addNotification(PHANDLE, "[custom-splashes] Plugin initialized.", CHyprColor{0.2, 1.0, 0.2, 1.0}, 3000);
+
     return {"custom-splashes", "A Hyprland plugin that allows users to load custom splash texts from a specified file.", "BigBrainRobin29", "1.0"};
 }
 
