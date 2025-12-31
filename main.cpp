@@ -20,14 +20,12 @@ void reloadSplash() {
     const std::string splashFilePath(*SPLASH_FILE);
 
     if (splashFilePath.empty()) {
-        std::cout << "[custom-splashes] No splash file specified, using random splash." << std::endl;
         g_pCompositor->setRandomSplash();
         return;
     }
 
     std::ifstream file(splashFilePath);
     if (!file.good()) {
-        std::cout << "[custom-splashes] Splash file not found: " << splashFilePath << ", using random splash." << std::endl;
         HyprlandAPI::addNotification(PHANDLE, "[custom-splashes] Splash file not found: " + splashFilePath,
                                      CHyprColor{1.0, 0.2, 0.2, 1.0}, 5000);
         g_pCompositor->setRandomSplash();
@@ -44,7 +42,8 @@ void reloadSplash() {
     }
 
     if (lines.empty()) {
-        std::cout << "[custom-splashes] Splash file is empty: " << splashFilePath << ", using random splash." << std::endl;
+        HyprlandAPI::addNotification(PHANDLE, "[custom-splashes] Splash file is empty: " + splashFilePath,
+                                     CHyprColor{1.0, 0.2, 0.2, 1.0}, 5000);
         g_pCompositor->setRandomSplash();
         return;
     }
@@ -54,8 +53,6 @@ void reloadSplash() {
     std::uniform_int_distribution<> distribution(0, lines.size() - 1);
     
     std::string splash = lines.at(distribution(engine));
-
-    std::cout << "[custom-splashes] Loaded splash: " << splash << std::endl;
 
     g_pCompositor->m_currentSplash = splash;
 }
@@ -83,10 +80,6 @@ APICALL EXPORT PLUGIN_DESCRIPTION_INFO PLUGIN_INIT(HANDLE handle) {
     });
 
     reloadSplash();
-
-    std::cout << "[custom-splashes] Plugin initialized." << std::endl;
-
-    HyprlandAPI::addNotification(PHANDLE, "[custom-splashes] Plugin initialized.", CHyprColor{0.2, 1.0, 0.2, 1.0}, 3000);
 
     return {"custom-splashes", "A Hyprland plugin that allows users to load custom splash texts from a specified file.", "BigBrainRobin29", "1.0"};
 }
