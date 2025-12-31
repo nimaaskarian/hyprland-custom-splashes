@@ -6,6 +6,7 @@
 #include <memory>
 #include <fstream>
 #include <random>
+#include <iostream>
 
 #define private public
 #include <hyprland/src/plugins/PluginAPI.hpp>
@@ -50,6 +51,8 @@ void reloadSplash() {
     std::uniform_int_distribution<> distribution(0, lines.size() - 1);
     
     std::string splash = lines.at(distribution(engine));
+
+    std::cout << "[custom-splashes] Loaded splash: " << splash << std::endl;
 
     g_pCompositor->m_currentSplash = splash;
 }
