@@ -20,12 +20,14 @@ void reloadSplash() {
     const std::string splashFilePath(*SPLASH_FILE);
 
     if (splashFilePath.empty()) {
+        std::cout << "[custom-splashes] No splash file specified, using random splash." << std::endl;
         g_pCompositor->setRandomSplash();
         return;
     }
 
     std::ifstream file(splashFilePath);
     if (!file.good()) {
+        std::cout << "[custom-splashes] Splash file not found: " << splashFilePath << ", using random splash." << std::endl;
         HyprlandAPI::addNotification(PHANDLE, "[custom-splashes] Splash file not found: " + splashFilePath,
                                      CHyprColor{1.0, 0.2, 0.2, 1.0}, 5000);
         g_pCompositor->setRandomSplash();
@@ -42,6 +44,7 @@ void reloadSplash() {
     }
 
     if (lines.empty()) {
+        std::cout << "[custom-splashes] Splash file is empty: " << splashFilePath << ", using random splash." << std::endl;
         g_pCompositor->setRandomSplash();
         return;
     }
