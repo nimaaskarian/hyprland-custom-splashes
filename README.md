@@ -27,7 +27,7 @@ Then use `hyprctl plugin load` with the absolute path to `./build/libcustom-spla
 Add the following to your Hyprland config file:
 
 ```ini
-plugin:custom-splashes:splash_file = "/path/to/your/splash_file.txt"
+plugin:custom-splashes:splash_file = /path/to/your/splash_file.txt
 ```
 
 The specified file should contain one splash text per line. The plugin will randomly select one of these lines to display as the splash text when Hyprland starts.
