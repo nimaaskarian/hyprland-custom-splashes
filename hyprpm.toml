@@ -1,0 +1,12 @@
+[repository]
+name = "custom-splashes"
+authors = ["BigBrainRobin29"]
+
+[custom-splashes]
+description = "A plugin that allows users to load custom splash texts from a specified file."
+authors = ["BigBrainRobin29"]
+output = "build/libcustom-splashes.so"
+build = [
+    "meson setup build",
+    "cd build && meson compile"
+]
