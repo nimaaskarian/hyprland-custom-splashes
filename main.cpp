@@ -84,6 +84,8 @@ APICALL EXPORT PLUGIN_DESCRIPTION_INFO PLUGIN_INIT(HANDLE handle) {
 
     reloadSplash();
 
+    std::cout << "[custom-splashes] Plugin initialized." << std::endl;
+
     return {"custom-splashes", "A Hyprland plugin that allows users to load custom splash texts from a specified file.", "BigBrainRobin29", "1.0"};
 }
 
