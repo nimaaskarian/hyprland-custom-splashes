@@ -11,6 +11,7 @@
 #define private public
 #include <hyprland/src/plugins/PluginAPI.hpp>
 #include <hyprland/src/Compositor.hpp>
+#include <hyprland/src/event/EventBus.hpp>
 #undef private
 
 inline HANDLE PHANDLE = nullptr;
@@ -75,7 +76,7 @@ APICALL EXPORT PLUGIN_DESCRIPTION_INFO PLUGIN_INIT(HANDLE handle) {
 
     HyprlandAPI::addConfigValue(PHANDLE, "plugin:custom-splashes:splash_file", Hyprlang::STRING(""));
 
-    static auto P = HyprlandAPI::registerCallbackDynamic(PHANDLE, "configReloaded", [&](void* self, SCallbackInfo& info, std::any data) {
+    static auto P = Event::bus()->m_events.config.reloaded.listen([&] {
         reloadSplash();
     });
 
