@@ -12,13 +12,17 @@
 #include <hyprland/src/plugins/PluginAPI.hpp>
 #include <hyprland/src/Compositor.hpp>
 #include <hyprland/src/event/EventBus.hpp>
+#include <hyprland/src/config/values/types/StringValue.hpp>
 #undef private
 
 inline HANDLE PHANDLE = nullptr;
+inline SP<Config::Values::CStringValue> SPLASH_FILE_VALUE;
 
 void reloadSplash() {
-    static auto* const SPLASH_FILE = (Hyprlang::STRING const*) HyprlandAPI::getConfigValue(PHANDLE, "plugin:custom-splashes:splash_file")->getDataStaticPtr();
-    const std::string splashFilePath(*SPLASH_FILE);
+    if (!SPLASH_FILE_VALUE)
+        return;
+
+    const std::string splashFilePath = SPLASH_FILE_VALUE->value();
 
     if (splashFilePath.empty()) {
         g_pCompositor->setRandomSplash();
@@ -74,7 +78,13 @@ APICALL EXPORT PLUGIN_DESCRIPTION_INFO PLUGIN_INIT(HANDLE handle) {
         throw std::runtime_error("[custom-splashes] Version mismatch");
     }
 
-    HyprlandAPI::addConfigValue(PHANDLE, "plugin:custom-splashes:splash_file", Hyprlang::STRING(""));
+    SPLASH_FILE_VALUE = SP<Config::Values::CStringValue>(new Config::Values::CStringValue(
+        "plugin:custom-splashes:splash_file", "Path to the file containing custom splash texts, one per line", ""));
+    if (!HyprlandAPI::addConfigValueV2(PHANDLE, SPLASH_FILE_VALUE)) {
+        HyprlandAPI::addNotification(PHANDLE, "[custom-splashes] Failed to register config value.",
+                                     CHyprColor{1.0, 0.2, 0.2, 1.0}, 5000);
+        throw std::runtime_error("[custom-splashes] Failed to register config value");
+    }
 
     static auto P = Event::bus()->m_events.config.reloaded.listen([&] {
         reloadSplash();
